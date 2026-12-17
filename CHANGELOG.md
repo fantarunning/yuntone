@@ -6,6 +6,19 @@ Project versioning adheres to [Semantic Versioning](http://semver.org/).
 Commit convention is based on [Conventional Commits](http://conventionalcommits.org).
 Change log format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## [1.9.7](https://github.com/fantarunning/yuntone/compare/v1.9.4...v1.9.7) - 2026-12-17
+
+### 云商音乐 Android 首个正式版
+
+- 首页提供每日推荐、最近播放和新歌，可自定义栏目顺序。
+- 资料库支持导入网易云音乐和 QQ 音乐歌单，可按收听记录生成智能歌单。
+- 播放页支持切换音质、调整歌词时间和分享歌词海报。
+
+### 安装说明
+
+- 已安装调试签名版本的用户请先备份歌单和本地数据。正式版使用独立签名，无法直接覆盖调试版。
+- 安装包不含音源脚本，请在「资料库 → 设置 → 音源管理」手动导入有权使用的音源。
+
 ## [1.9.4](https://github.com/lyswhut/lx-music-mobile/compare/v1.9.3...v1.9.4) - 2026-11-29
 
 ### 修复
