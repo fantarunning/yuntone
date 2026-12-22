@@ -404,9 +404,11 @@ const Today = () => {
       )}
       {collection && (
         <View style={[StyleSheet.absoluteFill, immersive && { paddingTop: statusBarHeight, backgroundColor: theme['c-content-background'] }]}>
-          {collection == 'recent'
-            ? <RecentCollection owner="nav_today" tracks={recent} onBack={() => { setOpened(undefined) }} />
-            : <TrackCollection {...collection} owner="nav_today" onBack={() => { setOpened(undefined) }} />}
+          <View style={styles.page}>
+            {collection == 'recent'
+              ? <RecentCollection owner="nav_today" tracks={recent} onBack={() => { setOpened(undefined) }} />
+              : <TrackCollection {...collection} owner="nav_today" onBack={() => { setOpened(undefined) }} />}
+          </View>
         </View>
       )}
     </View>

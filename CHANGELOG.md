@@ -6,6 +6,13 @@ Project versioning adheres to [Semantic Versioning](http://semver.org/).
 Commit convention is based on [Conventional Commits](http://conventionalcommits.org).
 Change log format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## [1.9.10](https://github.com/fantarunning/yuntone/compare/v1.9.8...v1.9.10) - 2026-12-22
+
+### 修复
+
+- 修复「每日推荐」标题和操作按钮与系统状态栏重叠的问题。
+- 修复从资料库打开「最近播放」和「已下载」时，标题和返回按钮被遮挡的问题。
+
 ## [1.9.8](https://github.com/fantarunning/yuntone/compare/v1.9.7...v1.9.8) - 2026-12-22
 
 ### 修复
