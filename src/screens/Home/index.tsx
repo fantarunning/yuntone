@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useWindowDimensions } from 'react-native'
 import PageContent from '@/components/PageContent'
-import TasteOnboardingModal from '@/components/TasteOnboardingModal'
 import TimeoutExitEditModal, { type TimeoutExitEditModalType, useTimeInfo } from '@/components/TimeoutExitEditModal'
 import PeekPreviewModal from '@/components/common/PeekPreviewModal'
 import UndoSnackbar from '@/components/common/UndoSnackbar'
@@ -10,6 +9,7 @@ import { initSystemSync } from '@/core/player/systemSync'
 import { COMPONENT_IDS } from '@/config/constant'
 import { useSettingValue } from '@/store/setting/hook'
 import MinimalHome from './Minimal'
+import StartupPrompts from './StartupPrompts'
 import Vertical from './Vertical'
 import { navigations } from '@/navigation'
 
@@ -55,7 +55,7 @@ export default ({ componentId }: Props) => {
         ? <MinimalHome componentId={componentId}><UndoSnackbar /></MinimalHome>
         : <Vertical wide={width >= 600}><UndoSnackbar /></Vertical>}
       <PeekPreviewModal />
-      <TasteOnboardingModal />
+      <StartupPrompts />
       <TimeoutExitEditModal ref={timer} timeInfo={timeInfo} />
     </PageContent>
   )

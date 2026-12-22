@@ -10,9 +10,9 @@ export interface ParsedPlaylistRef {
 }
 
 export const parsePlaylistLink = (input: string): ParsedPlaylistRef | null => {
-  const text = input.replace(/&amp;/gi, '&')
-  const link = /(?:^|[^\w.@/-])(?:https?:\/\/)?((?:[\w-]+\.)*(?:music\.163\.com|y\.qq\.com))\/([\w./?&=#%+-]+)/i.exec(text)
-  const route = link ? link[2] : /(?:^|\s)\/?((?:playlist\/|details\/taoge\.html\?)[\w./?&=#%+-]+)/i.exec(text)?.[1]
+  const text = input.replace(/\\([&*])/g, '$1').replace(/&amp;/gi, '&')
+  const link = /(?:^|[^\w.@/-])(?:https?:\/\/)?((?:[\w-]+\.)*(?:music\.163\.com|y\.qq\.com))\/([\w./?&=#%+*-]+)/i.exec(text)
+  const route = link ? link[2] : /(?:^|\s)\/?((?:playlist\/|details\/(?:taoge|playlist)\.html\?)[\w./?&=#%+*-]+)/i.exec(text)?.[1]
   if (!route) return null
 
   const isQQ = link ? /y\.qq\.com$/i.test(link[1]) : /^details\//i.test(route)
@@ -21,7 +21,7 @@ export const parsePlaylistLink = (input: string): ParsedPlaylistRef | null => {
   const playlist = /(?:^|\/)playlist\/([1-9]\d*)(?:\.html)?(?:[/#]|$)/i.exec(path)
   if (playlist) return { source, id: playlist[1] }
 
-  const page = isQQ ? /(?:^|\/)details\/taoge\.html$/i : /(?:^|\/)playlist\/?$/i
+  const page = isQQ ? /(?:^|\/)details\/(?:taoge|playlist)\.html$/i : /(?:^|\/)playlist\/?$/i
   if (!query || !page.test(path)) return null
   const param = /(?:^|&)id=([1-9]\d*)(?:[&#]|$)/i.exec(query)
   return param ? { source, id: param[1] } : null

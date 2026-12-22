@@ -13,6 +13,7 @@ import FastScroller, { INDEX_MIN_TRACKS, INDEX_WIDTH } from '@/components/common
 import Text from '@/components/common/Text'
 import SpringPressable from '@/components/common/SpringPressable'
 import { getListMusics, setActiveList } from '@/core/list'
+import { getListMusicSync } from '@/utils/listManage'
 import ListItem, { ITEM_HEIGHT } from './ListItem'
 import { handlePlayNext, searchListMusic } from './listAction'
 import { createStyle, getRowInfo } from '@/utils/tools'
@@ -55,7 +56,7 @@ const List = forwardRef<ListType, ListProps>(({ keyword, onShowMenu, onAdd, onRe
   const theme = useTheme()
   const flatListRef = useRef<FlatList>(null)
   const inset = useDockInset()
-  const [currentList, setList] = useState<LX.List.ListMusics>([])
+  const [currentList, setList] = useState(() => getListMusicSync(listState.activeListId))
   const listFirstScrollRef = useRef(false)
   const listOffset = useRef(0)
   const filtering = !!keyword
@@ -111,7 +112,7 @@ const List = forwardRef<ListType, ListProps>(({ keyword, onShowMenu, onAdd, onRe
       if (currentListIdRef.current == id) return
       updating = true
       exit()
-      setList([])
+      setList(getListMusicSync(id))
       currentListIdRef.current = id
       void Promise.all([getListMusics(id), getListPosition(id)]).then(([list, position]) => {
         requestAnimationFrame(() => {

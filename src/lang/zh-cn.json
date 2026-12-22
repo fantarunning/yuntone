@@ -510,6 +510,7 @@
   "setting_sync_username": "用户名",
   "setting_sync_password": "密码",
   "setting_sync_login": "登录",
+  "setting_sync_login_later": "可以先关闭，稍后再到「设置 → 数据同步」登录。",
   "setting_sync_login_hint": "本机首次登录会将现有资料归入该账号。登录后应用会重新加载并获取音源，登录有效期为 30 天。",
   "setting_sync_logout": "退出登录",
   "setting_sync_logout_hint": "退出后会清除账号音源并重新加载应用。",

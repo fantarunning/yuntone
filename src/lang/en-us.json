@@ -510,6 +510,7 @@
   "setting_sync_username": "Username",
   "setting_sync_password": "Password",
   "setting_sync_login": "Sign in",
+  "setting_sync_login_later": "You can close this and sign in later in Settings → Sync.",
   "setting_sync_login_hint": "The first account to sign in on this device receives the existing local data. The app reloads and fetches the music source. You stay signed in for 30 days.",
   "setting_sync_logout": "Sign out",
   "setting_sync_logout_hint": "Signing out removes the account’s music source and reloads the app.",
