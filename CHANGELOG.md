@@ -6,6 +6,14 @@ Project versioning adheres to [Semantic Versioning](http://semver.org/).
 Commit convention is based on [Conventional Commits](http://conventionalcommits.org).
 Change log format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## [1.9.8](https://github.com/fantarunning/yuntone/compare/v1.9.7...v1.9.8) - 2026-12-22
+
+### 修复
+
+- 首页有积雪特效时，点击「每日推荐」标题或左侧封面即可打开歌曲列表。
+- 修复网易云歌单导入后首次打开列表空白的问题。
+- 支持 QQ 音乐新版手机分享链接，含星号的分享参数也能正确识别歌单。
+
 ## [1.9.7](https://github.com/fantarunning/yuntone/compare/v1.9.4...v1.9.7) - 2026-12-17
 
 ### 云商音乐 Android 首个正式版

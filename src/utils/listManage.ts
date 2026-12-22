@@ -153,6 +153,8 @@ export const userListCreate = ({ name, id, source, sourceListId, position, locat
     locationUpdateTime,
   }
   createUserList(newList, position)
+  // The library row and importer must share one list before either can read from storage.
+  setMusicList(id, [])
 }
 
 export const userListsRemove = (ids: string[]) => {

@@ -17,6 +17,8 @@ import androidx.annotation.NonNull;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.common.MapBuilder;
+import com.facebook.react.uimanager.PointerEvents;
+import com.facebook.react.uimanager.ReactPointerEventsView;
 import com.facebook.react.uimanager.SimpleViewManager;
 import com.facebook.react.uimanager.ThemedReactContext;
 import com.facebook.react.uimanager.annotations.ReactProp;
@@ -80,7 +82,7 @@ public final class LXSnowCapViewManager extends SimpleViewManager<LXSnowCapViewM
     return MapBuilder.of("topSnowShake", MapBuilder.of("registrationName", "onSnowShake"));
   }
 
-  static final class SnowCapView extends View implements Choreographer.FrameCallback {
+  static final class SnowCapView extends View implements Choreographer.FrameCallback, ReactPointerEventsView {
     private static final int COLS = 136;
     private static final int INCOMING_COUNT = 22;
     private static final int MAX_BURST = 96;
@@ -479,6 +481,12 @@ public final class LXSnowCapViewManager extends SimpleViewManager<LXSnowCapViewM
         }
       }
       updatePaints();
+    }
+
+    @Override
+    public PointerEvents getPointerEvents() {
+      // The separate snow lip handles shakes. Let taps through the artwork to the card.
+      return PointerEvents.NONE;
     }
 
     @Override
