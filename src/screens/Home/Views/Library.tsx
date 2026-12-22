@@ -178,7 +178,7 @@ export default () => {
   }, [])
 
   return (
-    <>
+    <View style={styles.main}>
       <View style={[styles.page, { maxWidth: contentMaxWidth, paddingHorizontal: gutter }]}
         pointerEvents={opened ? 'none' : 'auto'} importantForAccessibility={opened ? 'no-hide-descendants' : 'auto'}>
         <FlatList ref={library} onLayout={onLayout}
@@ -285,7 +285,7 @@ export default () => {
       {detail && <SmartPlaylistView summary={detail} onBack={() => { setOpened(undefined) }} onSaved={openList} />}
       {opened == 'offline' && <TrackCollection id="offline" title={t('music_saved')} owner="nav_library" tracks={songs} onBack={() => { setOpened(undefined) }} />}
       {opened == 'recent' && <RecentCollection owner="nav_library" tracks={recent} onBack={() => { setOpened(undefined) }} />}
-    </>
+    </View>
   )
 }
 
