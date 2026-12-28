@@ -6,6 +6,12 @@ Project versioning adheres to [Semantic Versioning](http://semver.org/).
 Commit convention is based on [Conventional Commits](http://conventionalcommits.org).
 Change log format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## [1.9.12](https://github.com/fantarunning/yuntone/compare/v1.9.10...v1.9.12) - 2026-12-28
+
+### 新增
+
+- 支持导入酷狗音乐歌单。在「资料库 → 我的歌单」旁点击链接图标，粘贴酷狗歌单链接或整段分享文字即可导入。
+
 ## [1.9.10](https://github.com/fantarunning/yuntone/compare/v1.9.8...v1.9.10) - 2026-12-22
 
 ### 修复
