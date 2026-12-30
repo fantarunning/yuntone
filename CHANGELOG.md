@@ -6,6 +6,14 @@ Project versioning adheres to [Semantic Versioning](http://semver.org/).
 Commit convention is based on [Conventional Commits](http://conventionalcommits.org).
 Change log format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## [1.9.14](https://github.com/fantarunning/yuntone/compare/v1.9.12...v1.9.14) - 2026-12-30
+
+### 修复
+
+- 视频或语音打断音乐后，其他音频停止时自动续播。手动暂停、切歌或断开耳机后不会自动续播。
+- 修复划掉播放通知或收到媒体停止指令时应用退出的问题，修复桌面歌词关闭或显示失败时可能发生的闪退。
+- 从最近任务划掉应用后，重新打开默认进入首页。
+
 ## [1.9.12](https://github.com/fantarunning/yuntone/compare/v1.9.10...v1.9.12) - 2026-12-28
 
 ### 新增
